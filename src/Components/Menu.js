@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { RESUME_URL } from "../data";
 import { gsap, MOTION_OK, useGSAP } from "../motion";
 import { Icon, newTab, profiles, sections, useCurrentSection } from "../nav";
@@ -11,32 +11,56 @@ const lock = (on) => {
 // The phone sidebar. Its links are keys, like the keyboard in the skills section.
 const Menu = () => {
   const dialog = useRef(null);
-  const motion = useRef(null);
+  const moving = useRef(null);
   const current = useCurrentSection();
+  const { contextSafe } = useGSAP({ scope: dialog });
 
-  useGSAP(
-    () => {
-      motion.current = gsap
-        .timeline({ paused: true, onReverseComplete: () => dialog.current.close() })
-        .from(".menu-scrim", { opacity: 0, duration: 0.3, ease: "none" }, 0)
-        .from(".menu-panel", { xPercent: 100, duration: 0.5, ease: "power4.out" }, 0)
-        .from(".menu-row", { x: 48, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.05 }, 0.14);
-      return () => lock(false);
-    },
-    { scope: dialog }
-  );
+  useEffect(() => () => lock(false), []);
 
-  const open = () => {
+  const open = contextSafe(() => {
     dialog.current.showModal();
     lock(true);
-    if (window.matchMedia(MOTION_OK).matches) motion.current.timeScale(1).play(0);
-    else motion.current.progress(1);
-  };
+    if (!window.matchMedia(MOTION_OK).matches) return;
+    moving.current?.kill();
+    moving.current = gsap
+      .timeline({ paused: true })
+      .fromTo(".menu-scrim", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0)
+      .fromTo(".menu-panel", { xPercent: 101 }, { xPercent: 0, duration: 0.7, ease: "power2.inOut" }, 0)
+      .fromTo(
+        ".menu-row",
+        { x: 44, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.06 },
+        0.3
+      );
+    // One frame for the phone to draw the panel, so the slide starts cleanly.
+    requestAnimationFrame(() => moving.current.play());
+  });
 
-  const close = () => {
-    lock(false);
-    if (window.matchMedia(MOTION_OK).matches) motion.current.timeScale(1.8).reverse();
-    else dialog.current.close();
+  // "after" runs once the panel has left, so nothing moves behind it.
+  const close = contextSafe((after) => {
+    const finish = () => {
+      dialog.current.close();
+      lock(false);
+      if (typeof after === "function") after();
+    };
+    if (!window.matchMedia(MOTION_OK).matches) {
+      finish();
+      return;
+    }
+    moving.current?.kill();
+    moving.current = gsap
+      .timeline({ onComplete: finish })
+      .to(".menu-panel", { xPercent: 101, duration: 0.55, ease: "power2.inOut" }, 0)
+      .to(".menu-scrim", { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 0.05);
+  });
+
+  const visit = (event) => {
+    event.preventDefault();
+    const href = event.currentTarget.getAttribute("href");
+    close(() => {
+      window.history.pushState(null, "", href);
+      document.querySelector(href).scrollIntoView();
+    });
   };
 
   return (
@@ -64,7 +88,7 @@ const Menu = () => {
         className="m-0 h-full max-h-full w-full max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent"
       >
         <div className="menu-scrim absolute inset-0 bg-black/60" onClick={close} />
-        <div className="menu-panel absolute inset-y-0 right-0 flex w-[min(86vw,22rem)] flex-col overflow-y-auto overflow-x-hidden rounded-l-[2rem] bg-green px-6 pb-8 text-white">
+        <div className="menu-panel will-change-transform absolute inset-y-0 right-0 flex w-[min(86vw,22rem)] flex-col overflow-y-auto overflow-x-hidden rounded-l-[2rem] bg-green px-6 pb-8 text-white">
           <div className="flex h-[4.5rem] shrink-0 items-center justify-between">
             <span className="flex items-center gap-3 font-serif text-2xl tracking-[-0.01em]">
               <Mark className="h-9 w-9" />
@@ -90,7 +114,7 @@ const Menu = () => {
                   <li key={item.label} className="menu-row">
                     <a
                       href={item.href}
-                      onClick={close}
+                      onClick={visit}
                       aria-current={active ? "true" : undefined}
                       className="group flex items-center gap-5"
                     >

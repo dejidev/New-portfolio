@@ -20,8 +20,11 @@ const Portrait = () => {
     if (!photo.current) return;
     const { offsetWidth: width, offsetHeight: height } = photo.current;
     const { x, y, scale } = spot.current;
-    const left = x * width - (SIZE * width) / 2;
-    const top = y * height - (SIZE * width) / 2;
+    const size = SIZE * width;
+    const left = x * width - size / 2;
+    const top = y * height - size / 2;
+    lens.current.style.width = `${size}px`;
+    lens.current.style.height = `${size}px`;
     lens.current.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${scale})`;
     view.current.style.transform = `translate3d(${-left}px, ${-top}px, 0)`;
   };
@@ -95,20 +98,22 @@ const Portrait = () => {
           draggable={false}
           className="h-auto w-full mix-blend-multiply"
         />
-        <div
-          ref={lens}
-          aria-hidden="true"
-          style={{ width: `${SIZE * 100}%` }}
-          className="pointer-events-none absolute left-0 top-0 aspect-square overflow-hidden rounded-full bg-green shadow-[0_0_0_2px_#FFE27A,0_14px_30px_-6px_rgba(21,24,20,0.5)]"
-        >
-          <img
-            ref={view}
-            src={scan}
-            alt=""
-            draggable={false}
-            style={{ width: `${100 / SIZE}%` }}
-            className="h-auto max-w-none origin-top-left"
-          />
+        <div ref={lens} aria-hidden="true" className="pointer-events-none absolute left-0 top-0">
+          {/* iPhones can ignore rounded corners around a moving picture, so a clip path cuts the circle. */}
+          <div
+            style={{ clipPath: "circle(50%)", WebkitClipPath: "circle(50%)" }}
+            className="absolute inset-0 overflow-hidden rounded-full bg-green"
+          >
+            <img
+              ref={view}
+              src={scan}
+              alt=""
+              draggable={false}
+              style={{ width: `${100 / SIZE}%` }}
+              className="h-auto max-w-none origin-top-left"
+            />
+          </div>
+          <div className="absolute inset-0 rounded-full shadow-[0_0_0_2px_#FFE27A,0_14px_30px_-6px_rgba(21,24,20,0.5)]" />
         </div>
       </div>
       <figcaption className="hero-text mt-4 leading-snug text-muted">

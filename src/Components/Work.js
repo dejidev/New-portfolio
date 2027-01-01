@@ -3,19 +3,20 @@ import { projects } from "../data";
 import { gsap, MOTION_OK, useGSAP } from "../motion";
 
 const STACKED = `(min-width: 1024px) and (min-height: 640px)`;
+const LISTED = `${MOTION_OK} and (max-width: 1023.98px), ${MOTION_OK} and (max-height: 639.98px)`;
 
 const Card = ({ project, index }) => (
   <article
     style={{ "--card": project.color, "--card-dark": project.dark, color: project.text }}
-    className="card grid overflow-hidden rounded-2xl lg:h-[min(34rem,calc(100vh-11.5rem))] lg:grid-cols-[0.8fr_1.2fr]"
+    className="card isolate grid overflow-hidden rounded-2xl lg:h-[min(34rem,calc(100vh-11.5rem))] lg:grid-cols-[0.8fr_1.2fr]"
   >
     <div className="flex flex-col p-7 md:p-10">
-      <h3 className="font-serif text-[clamp(2.4rem,4vw,3.5rem)] leading-none tracking-[-0.02em]">
+      <h3 className="card-line font-serif text-[clamp(2.4rem,4vw,3.5rem)] leading-none tracking-[-0.02em]">
         {project.title}
       </h3>
-      <p className="mt-5 max-w-[46ch] leading-relaxed">{project.summary}</p>
-      <p className="mt-6 max-w-[24ch] font-serif text-2xl italic leading-tight">{project.proof}</p>
-      <div className="mt-auto pt-8">
+      <p className="card-line mt-5 max-w-[46ch] leading-relaxed">{project.summary}</p>
+      <p className="card-line mt-6 max-w-[24ch] font-serif text-2xl italic leading-tight">{project.proof}</p>
+      <div className="card-line mt-auto pt-8">
         <p className="text-sm opacity-75">{project.stack}</p>
         <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-medium">
           {project.links.map(([label, url]) => (
@@ -28,7 +29,7 @@ const Card = ({ project, index }) => (
       </div>
     </div>
 
-    <div className="relative ml-7 aspect-[16/11] overflow-hidden rounded-tl-xl md:ml-10 lg:ml-0 lg:mt-10 lg:aspect-auto">
+    <div className="card-frame relative isolate ml-7 aspect-[16/11] overflow-hidden rounded-tl-xl md:ml-10 lg:ml-0 lg:mt-10 lg:aspect-auto">
       <img
         src={project.image}
         width={2000}
@@ -48,7 +49,8 @@ const Work = () => {
 
   useGSAP(
     () => {
-      gsap.matchMedia().add(`${MOTION_OK} and ${STACKED}`, () => {
+      const media = gsap.matchMedia();
+      media.add(`${MOTION_OK} and ${STACKED}`, () => {
         const slots = gsap.utils.toArray(".slot");
         slots.slice(0, -1).forEach((slot, index) => {
           gsap.to(slot.querySelector("article"), {
@@ -64,6 +66,39 @@ const Work = () => {
           });
         });
       });
+
+      // On phones each card swings up into place as it arrives, and its picture drifts inside the frame.
+      media.add(LISTED, () => {
+        gsap.utils.toArray(".slot").forEach((slot, index) => {
+          const card = slot.querySelector("article");
+          gsap.from(card, {
+            y: 90,
+            scale: 0.88,
+            rotation: index % 2 ? 4 : -4,
+            ease: "power1.out",
+            scrollTrigger: { trigger: slot, start: "top bottom", end: "top 45%", scrub: 0.6 },
+          });
+          gsap.from(card.querySelectorAll(".card-line"), {
+            y: 28,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            stagger: 0.09,
+            scrollTrigger: { trigger: slot, start: "top 72%", once: true },
+          });
+          const frame = card.querySelector(".card-frame");
+          gsap.fromTo(
+            frame.firstElementChild,
+            { scale: 1.3 },
+            {
+              scale: 1,
+              transformOrigin: "left top",
+              ease: "none",
+              scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom 65%", scrub: 0.6 },
+            }
+          );
+        });
+      });
     },
     { scope: ref }
   );
@@ -76,7 +111,7 @@ const Work = () => {
   };
 
   return (
-    <section id="work" ref={ref} className="wrap scroll-mt-[4.5rem] pt-12 md:pt-16">
+    <section id="work" ref={ref} className="wrap scroll-mt-[4.5rem] overflow-hidden pt-12 lg:overflow-visible md:pt-16">
       <h2 className="heading">
         Things I've <em className="text-muted">built</em>
       </h2>
