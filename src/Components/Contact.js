@@ -1,6 +1,7 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { EMAIL, PHONE, socials } from "../data";
+import Playground from "./Playground";
 
 const links = [...socials, { name: PHONE, url: `tel:${PHONE.replace(/\s/g, "")}` }];
 
@@ -26,7 +27,7 @@ const Contact = () => {
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <h2 className="font-serif text-[clamp(5rem,12vw,10rem)] leading-[0.9] tracking-[-0.035em]">
-            Let's <em className="text-green">talk.</em>
+            Let's <em className="text-leaf">talk.</em>
           </h2>
           <p className="mt-8 max-w-[36ch] text-xl leading-relaxed">
             I'm looking for software and AI/ML engineering roles, and I'm available now. Write to me here, or email{" "}
@@ -84,7 +85,7 @@ const Contact = () => {
             <a
               href={url}
               {...(url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-              className="group flex items-center justify-between border-b border-line py-5 font-serif text-3xl tracking-[-0.02em] transition-colors duration-200 hover:text-green md:text-4xl"
+              className="group flex items-center justify-between border-b border-line py-5 font-serif text-3xl tracking-[-0.02em] transition-colors duration-200 hover:text-leaf md:text-4xl"
             >
               <span className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-4">
                 {name}
@@ -103,7 +104,11 @@ const Contact = () => {
           </li>
         ))}
       </ul>
-      <footer className="pb-28 pt-6 text-muted">Adetayo Ayodeji</footer>
+      <footer className="mt-16 pb-10 md:mt-24 md:pb-28">
+        <Playground>
+          <p className="text-muted">Adetayo Ayodeji</p>
+        </Playground>
+      </footer>
     </section>
   );
 };

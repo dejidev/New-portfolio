@@ -21,6 +21,40 @@
 }
 
 @layer base {
+  /* ".light" keeps things that are really light, such as paper, light inside dark mode. */
+  :root,
+  .light {
+    --page: 255 255 255;
+    --ink: 21 24 20;
+    --muted: 91 98 90;
+    --line: 220 225 217;
+    --sage: 238 242 235;
+    --leaf: 28 101 69; /* green words and lines */
+    --panel: 21 24 20; /* always dark, with white words */
+    --tray: 221 228 218;
+    --key: 255 255 255;
+    --edge: 180 191 176;
+    color-scheme: light;
+  }
+
+  .dark {
+    --page: 16 20 17;
+    --ink: 236 240 232;
+    --muted: 163 173 161;
+    --line: 45 54 47;
+    --sage: 27 34 29;
+    --leaf: 126 211 168;
+    --panel: 10 13 11;
+    --tray: 27 34 29;
+    --key: 43 52 46;
+    --edge: 11 14 12;
+    color-scheme: dark;
+  }
+
+  .light {
+    color: rgb(var(--ink));
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -28,7 +62,7 @@
   }
 
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-page font-sans text-ink antialiased;
     overflow-x: clip;
   }
 
@@ -48,11 +82,11 @@
   }
 
   .button {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink bg-ink px-6 py-3.5 font-medium text-white transition-colors duration-200 hover:border-green hover:bg-green;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink bg-ink px-6 py-3.5 font-medium text-page transition-colors duration-200 hover:border-green hover:bg-green hover:text-white;
   }
 
   .button-quiet {
-    @apply border-line bg-white text-ink hover:border-ink hover:bg-white;
+    @apply border-line bg-page text-ink hover:border-ink hover:bg-page hover:text-ink;
   }
 
   .link {
@@ -60,6 +94,36 @@
   }
 
   .field {
-    @apply mt-2 block w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-green;
+    @apply mt-2 block w-full rounded-xl border border-line bg-page px-4 py-3 text-base outline-none transition-colors focus:border-leaf;
   }
+}
+
+/* A logo's own colour, lightened where it sits on a dark key. */
+.logo {
+  fill: var(--logo);
+}
+.dark .logo {
+  fill: var(--logo-dark);
+}
+.dark .light .logo {
+  fill: var(--logo);
+}
+
+.card {
+  background-color: var(--card);
+}
+.dark .card {
+  background-color: var(--card-dark);
+}
+
+/* Changing theme: see src/theme.js. */
+.switching *,
+.switching *::before,
+.switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

@@ -155,7 +155,7 @@ const Desk = () => {
     <div
       ref={ref}
       style={{ backgroundImage: `url(${wood})` }}
-      className="relative flex flex-wrap items-center justify-center gap-6 overflow-hidden rounded-2xl bg-cover p-5 pb-8 md:p-8 lg:block lg:h-[46rem]"
+      className="light relative flex flex-wrap items-center justify-center gap-6 overflow-hidden rounded-2xl bg-cover p-5 pb-8 md:p-8 lg:block lg:h-[46rem]"
     >
       <Profile />
       <Piece className="-rotate-6 lg:left-[5%] lg:top-[9%]">

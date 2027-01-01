@@ -1,9 +1,38 @@
-// The logo: an "A" on a keyboard key. The same drawing is in public/logo.svg.
-const Mark = ({ className }) => (
-  <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-    <rect width="64" height="64" rx="15" fill="#0F3F2A" />
-    <rect width="64" height="56" rx="15" fill="#1C6545" />
-    <path fill="#fff" d="M31.30 9.50L33.14 9.50L43.13 42.37Q43.47 43.49 43.86 44.07Q44.24 44.65 44.99 44.92Q45.73 45.19 47.06 45.33L47.06 46.50L34.36 46.50L34.36 45.33Q36.25 45.19 37.19 44.98Q38.12 44.78 38.27 44.03Q38.41 43.29 37.90 41.59L30.91 17.61L30.79 17.61L24.20 40.52Q23.79 42.01 23.97 42.94Q24.15 43.88 25.10 44.42Q26.05 44.97 27.89 45.33L27.89 46.50L16.94 46.50L16.94 45.33Q18.95 44.92 19.95 44.33Q20.95 43.73 21.46 42.70Q21.97 41.67 22.45 39.96ZM25.66 33.28L25.66 31.24L36.30 31.24L36.30 33.28Z" />
+// The logo: the "webhook" icon from Tabler Icons (TbWebhook, MIT licence), on a green tile.
+// The same drawing is in public/logo.svg and the other icons there.
+export const TILE = "#1C6545";
+
+// "from" is where each part starts on the loading screen, relative to its place in the logo.
+export const parts = [
+  { from: { x: 0, y: -20 }, d: "M16 8a4 4 0 1 0 -8 0c0 1.506 .77 2.818 2 3.5l-3 5.5" },
+  {
+    from: { x: 18, y: 11 },
+    d: "M15.066 20.502a4 4 0 1 0 1.934 -7.502c-.706 0 -1.424 .179 -2 .5l-3 -5.5",
+  },
+  { from: { x: -18, y: 11 }, d: "M4.876 13.61a4 4 0 1 0 6.124 3.39h6" },
+];
+
+export const Pieces = () => (
+  <g
+    transform="translate(32 32) scale(2) translate(-12 -12.5)"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <g className="mark-whole">
+      {parts.map(({ d }) => (
+        <path key={d} className="mark-piece" pathLength="1" d={d} />
+      ))}
+    </g>
+  </g>
+);
+
+const Mark = ({ id, className }) => (
+  <svg id={id} viewBox="0 0 64 64" aria-hidden="true" className={`text-white ${className}`}>
+    <rect width="64" height="64" rx="16" fill={TILE} />
+    <Pieces />
   </svg>
 );
 

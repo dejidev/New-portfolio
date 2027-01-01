@@ -29,10 +29,10 @@ const Keyboard = () => {
 
   return (
     <div className="wrap">
-      <div ref={ref} className="rounded-3xl bg-[#DDE4DA] p-4 md:p-8">
+      <div ref={ref} className="rounded-3xl bg-tray p-4 md:p-8">
         <div
           role="status"
-          className="flex min-h-[9.5rem] items-center gap-5 rounded-2xl bg-ink px-6 py-5 text-white md:min-h-[7.5rem] md:px-8"
+          className="flex min-h-[9.5rem] items-center gap-5 rounded-2xl bg-panel px-6 py-5 text-white md:min-h-[7.5rem] md:px-8"
         >
           <Logo item={active} tinted={false} className="h-12 w-12 shrink-0" />
           <div>
@@ -52,8 +52,8 @@ const Keyboard = () => {
                 onFocus={() => setActive(item)}
                 className={`${keycap} ${
                   item === active
-                    ? "translate-y-[5px] bg-[#FFE27A] shadow-[0_1px_0_#C9A72E]"
-                    : "bg-white shadow-[0_6px_0_#B4BFB0]"
+                    ? "light translate-y-[5px] bg-[#FFE27A] shadow-[0_1px_0_#C9A72E]"
+                    : "bg-key shadow-[0_6px_0_rgb(var(--edge))]"
                 }`}
               >
                 <Logo item={item} className="h-7 w-7 md:h-9 md:w-9" />
@@ -61,8 +61,8 @@ const Keyboard = () => {
               </button>
             </div>
           ))}
-          <div className="key">
-            <a href="#contact" className={`${keycap} bg-green text-white shadow-[0_6px_0_#0F3F2A]`}>
+          <div className="key col-span-2">
+            <a href="#contact" className={`${keycap.replace("aspect-square", "h-full")} bg-green text-white shadow-[0_6px_0_#0F3F2A]`}>
               <span aria-hidden="true" className="text-3xl leading-none">
                 ↵
               </span>

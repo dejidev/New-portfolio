@@ -4,10 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: "#151814",
-        muted: "#5B625A",
-        line: "#DCE1D9",
-        sage: "#EEF2EB",
+        // Values for each theme are in src/index.css.
+        page: "rgb(var(--page) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        sage: "rgb(var(--sage) / <alpha-value>)",
+        leaf: "rgb(var(--leaf) / <alpha-value>)",
+        panel: "rgb(var(--panel) / <alpha-value>)",
+        tray: "rgb(var(--tray) / <alpha-value>)",
+        key: "rgb(var(--key) / <alpha-value>)",
+        edge: "rgb(var(--edge) / <alpha-value>)",
         green: "#1C6545",
       },
       fontFamily: {

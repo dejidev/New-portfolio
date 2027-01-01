@@ -4,28 +4,10 @@ import { gsap, MOTION_OK, useGSAP } from "../motion";
 
 const STACKED = `(min-width: 1024px) and (min-height: 640px)`;
 
-const Milestones = ({ done, total }) => (
-  <div className="flex h-full flex-col justify-center p-7 md:p-12">
-    <p className="font-serif text-[clamp(5rem,11vw,9rem)] leading-none tracking-[-0.03em] text-green">
-      {done}
-      <span className="text-ink/25">/{total}</span>
-    </p>
-    <p className="mt-3 text-lg">backend milestones built</p>
-    <div aria-hidden="true" className="mt-8 grid grid-cols-10 gap-2">
-      {Array.from({ length: total }, (_, index) => (
-        <span
-          key={index}
-          className={`aspect-square rounded-[4px] ${index < done ? "bg-green" : "bg-ink/10"}`}
-        />
-      ))}
-    </div>
-  </div>
-);
-
 const Card = ({ project, index }) => (
   <article
-    style={{ backgroundColor: project.color, color: project.text }}
-    className="grid overflow-hidden rounded-2xl lg:h-[min(34rem,calc(100vh-11.5rem))] lg:grid-cols-[0.8fr_1.2fr]"
+    style={{ "--card": project.color, "--card-dark": project.dark, color: project.text }}
+    className="card grid overflow-hidden rounded-2xl lg:h-[min(34rem,calc(100vh-11.5rem))] lg:grid-cols-[0.8fr_1.2fr]"
   >
     <div className="flex flex-col p-7 md:p-10">
       <h3 className="font-serif text-[clamp(2.4rem,4vw,3.5rem)] leading-none tracking-[-0.02em]">
@@ -46,21 +28,17 @@ const Card = ({ project, index }) => (
       </div>
     </div>
 
-    {project.image ? (
-      <div className="relative ml-7 aspect-[16/11] overflow-hidden rounded-tl-xl md:ml-10 lg:ml-0 lg:mt-10 lg:aspect-auto">
-        <img
-          src={project.image}
-          width={2000}
-          height={1250}
-          loading={index ? "lazy" : undefined}
-          decoding="async"
-          alt={`${project.title} home page`}
-          className="absolute inset-0 h-full w-full object-cover object-left-top"
-        />
-      </div>
-    ) : (
-      <Milestones {...project.milestones} />
-    )}
+    <div className="relative ml-7 aspect-[16/11] overflow-hidden rounded-tl-xl md:ml-10 lg:ml-0 lg:mt-10 lg:aspect-auto">
+      <img
+        src={project.image}
+        width={2000}
+        height={1250}
+        loading={index ? "lazy" : undefined}
+        decoding="async"
+        alt={`${project.title} home page`}
+        className="absolute inset-0 h-full w-full object-cover object-left-top"
+      />
+    </div>
   </article>
 );
 

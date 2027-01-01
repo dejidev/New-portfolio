@@ -1,3 +1,4 @@
+import aiRecruiter from "./Images/ai-recruiter.webp";
 import examMonitor from "./Images/exam-monitor.webp";
 import farmchops from "./Images/farmchops.webp";
 import movieCommunity from "./Images/movie-community.webp";
@@ -12,12 +13,13 @@ export const socials = [
   { name: "Twitter", url: "https://twitter.com/dejidv" },
 ];
 
-// "color" and "text" style each card. A project without an image shows its milestones.
+// "color", "dark" (for dark mode) and "text" style each card.
 export const projects = [
   {
     title: "Exam Monitor",
     image: examMonitor,
     color: "#F9E4E9",
+    dark: "#3A2129",
     summary:
       "AI that watches an exam hall from one ordinary computer. It flags phones, turned heads and talking, then saves evidence for a person to judge.",
     proof: "Caught 74 of 97 staged violations in classroom tests",
@@ -30,18 +32,20 @@ export const projects = [
   },
   {
     title: "AI Recruiter",
-    milestones: { done: 13, total: 40 },
-    color: "#EEF2EB",
+    image: aiRecruiter,
+    color: "#E4E7F6",
+    dark: "#1D2244",
     summary:
       "My startup in the making: a free job board for Nigeria, with AI that will score each CV against the job and explain why. People will make every hiring decision.",
-    proof: "Being built right now",
-    stack: "TypeScript, Express, PostgreSQL, Prisma",
+    proof: "Being built now: 18 of 40 backend milestones done",
+    stack: "Next.js, TypeScript, Express, PostgreSQL, Prisma",
     links: [["Follow the build", "https://github.com/dejidev/AI-RECRUITER-Backend"]],
   },
   {
     title: "FarmChops",
     image: farmchops,
     color: "#E3EDD9",
+    dark: "#26331F",
     summary:
       "An online store for farm produce, rebuilt from the ground up. I worked on sign-in, the catalogue, cart and checkout, and designed Pay Later, which splits a grocery bill into instalments.",
     proof: "Live at farmchops.com",
@@ -55,6 +59,7 @@ export const projects = [
     title: "Movie Community",
     image: movieCommunity,
     color: "#191714",
+    dark: "#25211C",
     text: "#F6F1E7",
     summary:
       "Discover films, find where to stream them, and talk about every twist with spoilers hidden. The community's own votes decide what gets recommended.",

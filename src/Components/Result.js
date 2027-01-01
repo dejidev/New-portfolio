@@ -47,7 +47,7 @@ const Result = () => {
   );
 
   return (
-    <section ref={ref} className="mt-28 bg-ink py-20 text-white md:mt-40 md:py-28">
+    <section ref={ref} className="mt-28 bg-panel py-20 text-white md:mt-40 md:py-28">
       <div className="wrap">
         <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[auto_1fr]">
           <p className="font-serif text-[clamp(9rem,27vw,23rem)] leading-[0.8] tracking-[-0.05em]">

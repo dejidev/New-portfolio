@@ -22,7 +22,28 @@
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <style></style>
+    <script>
+      // Picks the theme before anything is drawn. src/theme.js takes over from here.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (error) {}
+        if (theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').content = "#101411";
+        }
+      })();
+    </script>
+    <style>
+      html { background: #ffffff; }
+      html.dark { background: #101411; }
+      /* The loading screen's colour, until the page's script has started. */
+      @media (prefers-reduced-motion: no-preference) {
+        #root:empty { position: fixed; inset: 0; background: #eef2eb; }
+        .dark #root:empty { background: #1b221d; }
+      }
+    </style>
     <!--
       Notice the use of %PUBLIC_URL% in the tags above.
       It will be replaced with the URL of the `public` folder during the build.
@@ -35,7 +56,7 @@
     <title>Adetayo Ayodeji | Software and AI Engineer</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript><style>#root { display: none; }</style>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <!--
       This HTML file is a template.

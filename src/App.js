@@ -3,6 +3,7 @@ import Contact from "./Components/Contact";
 import Dock from "./Components/Dock";
 import Header from "./Components/Header";
 import Hero from "./Components/Hero";
+import Loader from "./Components/Loader";
 import Result from "./Components/Result";
 import Stack from "./Components/Stack";
 import Work from "./Components/Work";
@@ -19,6 +20,7 @@ const App = () => (
       <Contact />
     </main>
     <Dock />
+    <Loader />
   </>
 );
 
